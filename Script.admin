@@ -1,0 +1,235 @@
+--// ULTRA UI SAMSUNG CHECK (FIX)
+
+-- ===== CHỌN THIẾT BỊ =====
+local Samsung = true
+local IOS = false
+local LAPTOP = false
+local IPAD = false
+local COMPUTER = false
+
+-- =========================
+
+if game.CoreGui:FindFirstChild("ULTRA_SAMSUNG_UI") then
+	game.CoreGui.ULTRA_SAMSUNG_UI:Destroy()
+end
+
+local TweenService = game:GetService("TweenService")
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "ULTRA_SAMSUNG_UI"
+gui.Parent = game.CoreGui
+
+-- FRAME
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0,0,0,0)
+frame.Position = UDim2.new(0.5,0,0.5,0)
+frame.AnchorPoint = Vector2.new(0.5,0.5)
+frame.BackgroundColor3 = Color3.fromRGB(15,15,20)
+frame.Active = true
+frame.Draggable = true
+frame.Parent = gui
+
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0,20)
+
+-- gradient
+local grad = Instance.new("UIGradient", frame)
+grad.Color = ColorSequence.new{
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(30,30,40)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(10,10,15))
+}
+
+-- viền
+local stroke = Instance.new("UIStroke", frame)
+stroke.Color = Color3.fromRGB(0,255,150)
+stroke.Thickness = 2
+
+-- title
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1,0,0,40)
+title.BackgroundTransparency = 1
+title.Text = "SYSTEM CHECK"
+title.TextColor3 = Color3.fromRGB(0,255,150)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBold
+title.Parent = frame
+
+-- text
+local label = Instance.new("TextLabel")
+label.Size = UDim2.new(1,-20,0.5,0)
+label.Position = UDim2.new(0,10,0.3,0)
+label.BackgroundTransparency = 1
+label.TextColor3 = Color3.new(1,1,1)
+label.TextScaled = true
+label.Font = Enum.Font.Gotham
+label.Text = "CHECK THE OPERATING SYSTEM..."
+label.Parent = frame
+
+-- button
+local btn = Instance.new("TextButton")
+btn.Size = UDim2.new(0.5,0,0,40)
+btn.Position = UDim2.new(0.25,0,0.75,0)
+btn.BackgroundColor3 = Color3.fromRGB(0,255,150)
+btn.TextColor3 = Color3.fromRGB(0,0,0)
+btn.TextScaled = true
+btn.Text = "English"
+btn.Font = Enum.Font.GothamBold
+btn.Parent = frame
+
+Instance.new("UICorner", btn).CornerRadius = UDim.new(0,12)
+
+-- hover
+btn.MouseEnter:Connect(function()
+	TweenService:Create(btn, TweenInfo.new(0.2), {
+		BackgroundColor3 = Color3.fromRGB(0,200,120)
+	}):Play()
+end)
+
+btn.MouseLeave:Connect(function()
+	TweenService:Create(btn, TweenInfo.new(0.2), {
+		BackgroundColor3 = Color3.fromRGB(0,255,150)
+	}):Play()
+end)
+
+-- animation mở
+TweenService:Create(frame, TweenInfo.new(0.5, Enum.EasingStyle.Back), {
+	Size = UDim2.new(0,320,0,180)
+}):Play()
+
+-- delay 3-10s
+task.wait(math.random(3,10))
+
+-- ===== CHECK =====
+local isSamsung = Samsung
+
+-- update text
+if isSamsung then
+	label.Text = "SCRIPT CHƯA LÀM XONG TỚI NGÀY 2 THÁNG 4"
+else
+	label.Text = "SCRIPT NÀY CHỈ HỖ TRỢ SAMSUNG"
+end
+
+-- button
+btn.MouseButton1Click:Connect(function()
+	if isSamsung then
+		label.Text = "SCRIPT NOT DONE UNTIL APRIL 2nd"
+	else
+		label.Text = "THIS SCRIPT ONLY SUPPORTS SAMSUNG"
+	end
+end)--// ULTRA UI SAMSUNG CHECK (FIX)
+
+-- ===== CHỌN THIẾT BỊ =====
+local Samsung = true
+local IOS = false
+local LAPTOP = false
+local IPAD = false
+local COMPUTER = false
+
+-- =========================
+
+if game.CoreGui:FindFirstChild("ULTRA_SAMSUNG_UI") then
+	game.CoreGui.ULTRA_SAMSUNG_UI:Destroy()
+end
+
+local TweenService = game:GetService("TweenService")
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "ULTRA_SAMSUNG_UI"
+gui.Parent = game.CoreGui
+
+-- FRAME
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0,0,0,0)
+frame.Position = UDim2.new(0.5,0,0.5,0)
+frame.AnchorPoint = Vector2.new(0.5,0.5)
+frame.BackgroundColor3 = Color3.fromRGB(15,15,20)
+frame.Active = true
+frame.Draggable = true
+frame.Parent = gui
+
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0,20)
+
+-- gradient
+local grad = Instance.new("UIGradient", frame)
+grad.Color = ColorSequence.new{
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(30,30,40)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(10,10,15))
+}
+
+-- viền
+local stroke = Instance.new("UIStroke", frame)
+stroke.Color = Color3.fromRGB(0,255,150)
+stroke.Thickness = 2
+
+-- title
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1,0,0,40)
+title.BackgroundTransparency = 1
+title.Text = "SYSTEM CHECK"
+title.TextColor3 = Color3.fromRGB(0,255,150)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBold
+title.Parent = frame
+
+-- text
+local label = Instance.new("TextLabel")
+label.Size = UDim2.new(1,-20,0.5,0)
+label.Position = UDim2.new(0,10,0.3,0)
+label.BackgroundTransparency = 1
+label.TextColor3 = Color3.new(1,1,1)
+label.TextScaled = true
+label.Font = Enum.Font.Gotham
+label.Text = "CHECK THE OPERATING SYSTEM..."
+label.Parent = frame
+
+-- button
+local btn = Instance.new("TextButton")
+btn.Size = UDim2.new(0.5,0,0,40)
+btn.Position = UDim2.new(0.25,0,0.75,0)
+btn.BackgroundColor3 = Color3.fromRGB(0,255,150)
+btn.TextColor3 = Color3.fromRGB(0,0,0)
+btn.TextScaled = true
+btn.Text = "English"
+btn.Font = Enum.Font.GothamBold
+btn.Parent = frame
+
+Instance.new("UICorner", btn).CornerRadius = UDim.new(0,12)
+
+-- hover
+btn.MouseEnter:Connect(function()
+	TweenService:Create(btn, TweenInfo.new(0.2), {
+		BackgroundColor3 = Color3.fromRGB(0,200,120)
+	}):Play()
+end)
+
+btn.MouseLeave:Connect(function()
+	TweenService:Create(btn, TweenInfo.new(0.2), {
+		BackgroundColor3 = Color3.fromRGB(0,255,150)
+	}):Play()
+end)
+
+-- animation mở
+TweenService:Create(frame, TweenInfo.new(0.5, Enum.EasingStyle.Back), {
+	Size = UDim2.new(0,320,0,180)
+}):Play()
+
+-- delay 3-10s
+task.wait(math.random(3,10))
+
+-- ===== CHECK =====
+local isSamsung = Samsung
+
+-- update text
+if isSamsung then
+	label.Text = "SCRIPT CHƯA LÀM XONG TỚI NGÀY 2 THÁNG 4"
+else
+	label.Text = "SCRIPT NÀY CHỈ HỖ TRỢ SAMSUNG"
+end
+
+-- button
+btn.MouseButton1Click:Connect(function()
+	if isSamsung then
+		label.Text = "SCRIPT NOT DONE UNTIL APRIL 2nd"
+	else
+		label.Text = "THIS SCRIPT ONLY SUPPORTS SAMSUNG"
+	end
+end)
